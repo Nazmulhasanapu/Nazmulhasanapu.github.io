@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazmul Hasan Apu | Portfolio</title>
+<meta name="description" content="Personal portfolio of Nazmul Hasan Apu: experience, achievements, training and education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaefeb; --surface:#f7f9f7; --ink:#13201a; --muted:#53635a;
+  --line:#c9d3cc; --accent:#0e6b57; --accent-ink:#ffffff; --track:#d6dfd9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101815; --surface:#17211d; --ink:#e7efe9; --muted:#98a89f;
+    --line:#2a3832; --accent:#5fd1ae; --accent-ink:#0b1410; --track:#26332d;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.65;font-size:1.0625rem}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+
+/* pages */
+.page{display:none;padding:clamp(32px,6vw,64px) 0 80px}
+.page.on{display:block}
+.page h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.025em;line-height:1;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 32px;max-width:54ch}
+
+/* buttons */
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:.98rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.08)}
+
+/* page 1 */
+.intro{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+.photo{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.photo .ph{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:5rem;color:var(--accent)}
+.intro h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.6rem,8vw,5.2rem);line-height:.95;letter-spacing:-.035em;margin:0 0 16px}
+.intro .role{font-weight:600;font-size:1.2rem;margin:0 0 12px}
+.intro p{color:var(--muted);max-width:50ch;margin:0 0 24px}
+
+.skills{margin-top:clamp(40px,7vw,72px);padding-top:32px;border-top:1px solid var(--line)}
+.skills h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:0 0 20px}
+.skill{display:grid;grid-template-columns:150px 1fr 110px;gap:8px 16px;align-items:center;padding:10px 0}
+.skill .name{font-weight:600}
+.skill .lvl{color:var(--muted);text-align:right;font-size:.95rem}
+.track{height:14px;border-radius:999px;background:var(--track);overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+@media (max-width:560px){
+  .skill{grid-template-columns:1fr auto}
+  .skill .track{grid-column:1 / -1;grid-row:2}
+}
+
+/* cards (pages 2-6) */
+.list{display:grid;gap:16px}
+.card{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:start;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.card h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem}
+.card .meta{margin:0;color:var(--accent);font-weight:600;font-size:.98rem}
+.card p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.card .act{grid-column:2;grid-row:1 / span 3;align-self:center}
+@media (max-width:600px){
+  .card{grid-template-columns:1fr}
+  .card .act{grid-column:1;grid-row:auto;margin-top:10px;justify-self:start}
+}
+.card.edu{grid-template-columns:150px 1fr auto}
+.card.edu .pic{grid-row:1 / span 3;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;position:relative}
+.card.edu .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.edu .act{grid-column:3}
+@media (max-width:700px){
+  .card.edu{grid-template-columns:1fr}
+  .card.edu .pic{grid-row:auto;max-width:200px}
+  .card.edu .act{grid-column:1}
+}
+
+footer{padding:28px 0 48px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">Nazmul Hasan Apu</a>
+    <nav aria-label="Pages">
+      <a href="#home">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#training">Training</a>
+      <a href="#more-training">More training</a>
+      <a href="#education">Education</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ========== PAGE 1: HOME ========== -->
+<section class="page" id="home" aria-label="Home">
+  <div class="intro">
+    <div class="photo">
+      <span class="ph" aria-hidden="true">N</span>
+      <!-- Put your photo in the same folder and name it photo.jpg -->
+      <img src="photo.jpg" alt="Photo of Nazmul Hasan Apu" onerror="this.remove()">
+    </div>
+    <div>
+      <h1>Nazmul Hasan Apu</h1>
+      <p class="role">Your job title here, for example: Graphic Designer</p>
+      <p>Write a short summary about yourself here, in two or three sentences: who you are, what you do well, and what kind of work you are looking for.</p>
+      <a class="btn primary" href="#experience">See my experience</a>
+    </div>
+  </div>
+
+  <div class="skills">
+    <h3>Skills</h3>
+    <!-- data-level is the percent filled (0 to 100). Change the name, level and label. -->
+    <div class="skill"><span class="name">Photoshop</span><div class="track" role="meter" aria-label="Photoshop" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="fill" data-level="90"></div></div><span class="lvl">Advanced</span></div>
+    <div class="skill"><span class="name">Illustrator</span><div class="track" role="meter" aria-label="Illustrator" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><div class="fill" data-level="85"></div></div><span class="lvl">Advanced</span></div>
+    <div class="skill"><span class="name">Excel</span><div class="track" role="meter" aria-label="Excel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="fill" data-level="90"></div></div><span class="lvl">Advanced</span></div>
+  </div>
+</section>
+
+<!-- ========== PAGE 2: EXPERIENCE ========== -->
+<section class="page" id="experience" aria-label="Experience">
+  <h2>Experience</h2>
+  <p class="lead">Where I have worked and what I did there.</p>
+  <div class="list">
+    <article class="card">
+      <h3>Job title</h3>
+      <p class="meta">Company name, 2023 to Present</p>
+      <p>Describe what you did in this job and what you achieved, in one or two lines.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">View certificate</a>
+    </article>
+    <article class="card">
+      <h3>Job title</h3>
+      <p class="meta">Company name, 2021 to 2023</p>
+      <p>Describe what you did in this job and what you achieved, in one or two lines.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">View certificate</a>
+    </article>
+  </div>
+</section>
+
+<!-- ========== PAGE 3: ACHIEVEMENTS ========== -->
+<section class="page" id="achievements" aria-label="Achievements">
+  <h2>Achievements</h2>
+  <p class="lead">Awards and results I am proud of.</p>
+  <div class="list">
+    <article class="card">
+      <h3>Achievement title</h3>
+      <p class="meta">Year, awarded by</p>
+      <p>Say what you did and why it mattered, in one or two lines.</p>
+    </article>
+    <article class="card">
+      <h3>Achievement title</h3>
+      <p class="meta">Year, awarded by</p>
+      <p>Say what you did and why it mattered, in one or two lines.</p>
+    </article>
+    <article class="card">
+      <h3>Achievement title</h3>
+      <p class="meta">Year, awarded by</p>
+      <p>Say what you did and why it mattered, in one or two lines.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========== PAGE 4: PROFESSIONAL TRAINING ========== -->
+<section class="page" id="training" aria-label="Professional training">
+  <h2>Professional training</h2>
+  <p class="lead">Courses and programs I completed.</p>
+  <div class="list">
+    <article class="card">
+      <h3>Training name</h3>
+      <p class="meta">Organization, year</p>
+      <p>What the training covered, in one line.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">View certificate</a>
+    </article>
+    <article class="card">
+      <h3>Training name</h3>
+      <p class="meta">Organization, year</p>
+      <p>What the training covered, in one line.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">View certificate</a>
+    </article>
+  </div>
+</section>
+
+<!-- ========== PAGE 5: MORE TRAINING ========== -->
+<section class="page" id="more-training" aria-label="More training">
+  <h2>More training</h2>
+  <p class="lead">Extra courses, workshops and online learning.</p>
+  <div class="list">
+    <article class="card">
+      <h3>Course name</h3>
+      <p class="meta">Platform or organization, year</p>
+      <p>What the course covered, in one line.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">View certificate</a>
+    </article>
+    <article class="card">
+      <h3>Course name</h3>
+      <p class="meta">Platform or organization, year</p>
+      <p>What the course covered, in one line.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">View certificate</a>
+    </article>
+  </div>
+</section>
+
+<!-- ========== PAGE 6: EDUCATION ========== -->
+<section class="page" id="education" aria-label="Education">
+  <h2>Education</h2>
+  <p class="lead">My studies and results.</p>
+  <div class="list">
+    <article class="card edu">
+      <div class="pic"><span>Add picture</span><img src="education1.jpg" alt="Education picture" onerror="this.remove()"></div>
+      <h3>Degree or exam name</h3>
+      <p class="meta">School or university, 2018 to 2022</p>
+      <p>Subject, result or GPA, and anything else worth mentioning.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">Check certificate</a>
+    </article>
+    <article class="card edu">
+      <div class="pic"><span>Add picture</span><img src="education2.jpg" alt="Education picture" onerror="this.remove()"></div>
+      <h3>Degree or exam name</h3>
+      <p class="meta">School or college, 2016 to 2018</p>
+      <p>Subject, result or GPA, and anything else worth mentioning.</p>
+      <a class="btn act" href="#" target="_blank" rel="noopener">Check certificate</a>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span id="yr"></span> Nazmul Hasan Apu</div>
+</footer>
+
+<script>
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a"));
+  document.getElementById("yr").textContent = "\u00A9 " + new Date().getFullYear();
+
+  function show(){
+    var id = location.hash.replace("#","") || "home";
+    if (!pages.some(function(p){return p.id === id;})) id = "home";
+    pages.forEach(function(p){ p.classList.toggle("on", p.id === id); });
+    links.forEach(function(a){
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+    // fill skill bars when Home is shown
+    document.querySelectorAll(".fill").forEach(function(f){ f.style.width = "0"; });
+    if (id === "home"){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        document.querySelectorAll(".fill").forEach(function(f){ f.style.width = f.dataset.level + "%"; });
+      });});
+    }
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
